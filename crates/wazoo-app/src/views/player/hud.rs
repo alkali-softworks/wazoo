@@ -10,7 +10,8 @@ use crate::app::{
 };
 use crate::assets::{
     SVG_PLAYER_COPY, SVG_PLAYER_FLIP, SVG_PLAYER_MUTE, SVG_PLAYER_NEXT, SVG_PLAYER_PAUSE,
-    SVG_PLAYER_PLAY, SVG_PLAYER_PREV, SVG_PLAYER_REPEAT, SVG_PLAYER_SHUFFLE, SVG_PLAYER_VOLUME,
+    SVG_PLAYER_PLAY, SVG_PLAYER_PREV, SVG_PLAYER_REPEAT, SVG_PLAYER_SHUFFLE, SVG_PLAYER_TRANSCRIPT,
+    SVG_PLAYER_VOLUME,
 };
 use crate::cursor;
 use crate::format;
@@ -369,6 +370,19 @@ impl WazooApp {
                 color: Some(hud_icon_col),
             });
 
+        let is_transcript_open = self.drawers.show_transcript && is_focused;
+        let transcript_icon_col = if is_transcript_open {
+            theme::with_alpha(pal.primary, overlay_alpha)
+        } else {
+            theme::with_alpha(pal.hud_text, 0.55 * overlay_alpha)
+        };
+        let transcript_icon = svg(svg::Handle::from_memory(SVG_PLAYER_TRANSCRIPT))
+            .width(Length::Fixed(20.0))
+            .height(Length::Fixed(20.0))
+            .style(move |_, _| svg::Style {
+                color: Some(transcript_icon_col),
+            });
+
         let mut controls_row = row![
             button(
                 container(text("CC").size(13).font(iced::Font {
@@ -385,21 +399,14 @@ impl WazooApp {
             ))
             .on_press(Message::ToggleSubtitles)
             .padding([4, 8]),
-            button(
-                container(text("TX").size(13).font(iced::Font {
-                    weight: iced::font::Weight::Bold,
-                    ..Default::default()
-                }))
-                .center_x(Length::Shrink)
-                .center_y(Length::Shrink),
-            )
-            .style(theme::transcript_button_style_with_alpha(
-                pal,
-                self.drawers.show_transcript && is_focused,
-                overlay_alpha
-            ))
-            .on_press(Message::ToggleTranscriptForPlayer(player_id))
-            .padding([4, 8]),
+            button(transcript_icon)
+                .style(theme::transcript_button_style_with_alpha(
+                    pal,
+                    is_transcript_open,
+                    overlay_alpha
+                ))
+                .on_press(Message::ToggleTranscriptForPlayer(player_id))
+                .padding([4, 6]),
             button(volume_icon)
                 .style(theme::player_control_button_style_with_alpha(
                     pal,

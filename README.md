@@ -53,7 +53,7 @@ Keeps background visuals fresh by rotating videos on staggered timers (<kbd>6</k
 - **Direct Tile Loading**: Click any file to load it into the active player.
 
 ### 📜 Interactive Subtitle Transcript Drawer
-- **Live Transcript**: View the active video's dialogue in a side drawer (<kbd>V</kbd> or <kbd>[TX]</kbd>).
+- **Live Transcript**: View the active video's dialogue in a side drawer (<kbd>V</kbd>).
 - **Click to Seek**: Click any subtitle line to jump directly to that timestamp - great for studying dialogue or language learning.
 - **Searchable**: Filter lines to locate specific quotes or scenes.
 
